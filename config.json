@@ -1,0 +1,56 @@
+{
+  "httpPort": 8081,
+  "tcpPort": 8082,
+  "dashboardPort": 8080,
+  "entropyThreshold": 4.5,
+  "rules": [
+    {
+      "name": "EMAIL",
+      "regex": "(?i)[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,}",
+      "mask": "[REDACTED_EMAIL]",
+      "action": "MASK"
+    },
+    {
+      "name": "CREDIT_CARD",
+      "regex": "\\b(?:4[0-9]{12}(?:[0-9]{3})?|[25][1-7][0-9]{14}|6(?:011|5[0-9][0-9])[0-9]{12}|3[47][0-9]{13}|3(?:0[0-5]|[68][0-9])[0-9]{11}|(?:2131|1800|35\\d{3})\\d{11})\\b",
+      "mask": "[REDACTED_CREDIT_CARD]",
+      "action": "MASK"
+    },
+    {
+      "name": "SSN",
+      "regex": "\\b\\d{3}-\\d{2}-\\d{4}\\b",
+      "mask": "[REDACTED_SSN]",
+      "action": "MASK"
+    },
+    {
+      "name": "IPV4_ADDRESS",
+      "regex": "\\b(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\b",
+      "mask": "[REDACTED_IP]",
+      "action": "HASH"
+    },
+    {
+      "name": "AWS_ACCESS_KEY",
+      "regex": "\\b(?:AKIA|ASCA|ASIA)[0-9A-Z]{16}\\b",
+      "mask": "[REDACTED_AWS_KEY]",
+      "action": "MASK"
+    },
+    {
+      "name": "JWT_TOKEN",
+      "regex": "\\beyJhbGciOi[A-Za-z0-9-_=]+\\.[A-Za-z0-9-_=]+\\.[A-Za-z0-9-_.+/=]*\\b",
+      "mask": "[REDACTED_JWT]",
+      "action": "MASK"
+    },
+    {
+      "name": "PEM_PRIVATE_KEY",
+      "regex": "-----BEGIN [A-Z\\s]+ PRIVATE KEY-----[\\s\\S]*?-----END [A-Z\\s]+ PRIVATE KEY-----",
+      "mask": "[REDACTED_PRIVATE_KEY]",
+      "action": "MASK"
+    },
+    {
+      "name": "PHONE_NUMBER",
+      "regex": "\\b\\d{3}-\\d{3}-\\d{4}\\b",
+      "mask": "[REDACTED_PHONE]",
+      "action": "MASK"
+    }
+  ]
+}
